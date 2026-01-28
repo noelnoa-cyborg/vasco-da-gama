@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guerra de Canudos - História Brasileira</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        a {
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a3a1f 0%, #2c5e3a 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2.2rem;
+            color: #ffcc00;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            font-weight: 600;
+            padding: 0.5rem 0;
+            position: relative;
+            font-size: 1.1rem;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: #ffcc00;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        nav a:hover {
+            color: #ffcc00;
+        }
+        
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .content-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        .content-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1580136579312-94651dfd596d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .content-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .content-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .content-body {
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 3rem;
+        }
+        
+        .main-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+        
+        .main-text h2 {
+            color: #2c5e3a;
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .main-text p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+        
+        .sidebar {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            height: fit-content;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar h3 {
+            color: #2c5e3a;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .sidebar ul {
+            list-style-position: inside;
+            margin-bottom: 1.5rem;
+        }
+        
+        .sidebar li {
+            margin-bottom: 0.8rem;
+            color: #555;
+        }
+        
+        .highlight {
+            background-color: #f0f7f0;
+            border-left: 4px solid #2c5e3a;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .highlight p {
+            margin-bottom: 0;
+            font-style: italic;
+            color: #2c5e3a;
+        }
+        
+        
+        footer {
+            background-color: #1a1a1a;
+            color: #ddd;
+            padding: 2.5rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #333;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-logo .logo-icon {
+            font-size: 1.8rem;
+            color: #ffcc00;
+        }
+        
+        .footer-logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .footer-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ffcc00;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: #ffcc00;
+            color: #1a1a1a;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        
+        @media (max-width: 900px) {
+            .content-body {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .sidebar {
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            nav ul {
+                gap: 1.5rem;
+            }
+            
+            .content-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .footer-top {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            nav ul {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+            }
+            
+            .content-header {
+                padding: 2rem 1rem;
+            }
+            
+            .content-body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">⚔️</div>
+                <div class="logo-text">HistóriaBR</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">Início</a></li>
+                    <li><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">Conflitos</a></li>
+                    <li><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">Sobre</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-container">
+            <div class="content-header">
+                <h1>Guerra de Canudos</h1>
+                <p>O maior conflito messiânico da história do Brasil (1896-1897)</p>
+            </div>
+            
+            <div class="content-body">
+                <div class="main-text">
+                    <h2>O Contexto Histórico</h2>
+                    <p>A Guerra de Canudos, também conhecida como Campanha de Canudos, foi um conflito armado que ocorreu entre 1896 e 1897 no arraial de Canudos, no interior do estado da Bahia. O confronto opôs de um lado os seguidores de Antônio Conselheiro, um líder religioso que pregava a salvação dos pobres e a oposição à República recém-instaurada, e de outro as forças militares do governo republicano.</p>
+                    
+                    <p>O movimento de Canudos surgiu em um contexto de profundas transformações sociais, políticas e econômicas no Brasil do final do século XIX. A transição do regime monárquico para o republicano em 1889 não trouxe melhorias significativas para a população mais pobre, especialmente no Nordeste brasileiro, que enfrentava secas periódicas, miséria e abandono por parte do poder público.</p>
+                    
+                    <div class="highlight">
+                        <p>"Canudos não se rendeu. Exemplo único em toda a história, resistiu até o esgotamento completo. Expugnado palmo a palmo, na precisão integral do termo, caiu no dia 5, ao entardecer, quando caíram seus últimos defensores, que todos morreram. Eram quatro apenas: um velho, dois homens feitos e uma criança, à frente dos quais rugiam raivosamente cinco mil soldados."</p>
+                    </div>
+                    
+                    <h2>Antônio Conselheiro e o Messianismo</h2>
+                    <p>Antônio Vicente Mendes Maciel, conhecido como Antônio Conselheiro, era um homem carismático que peregrinava pelo sertão nordestino pregando contra as injustiças sociais e a imoralidade dos governantes. Suas pregações atraíram milhares de sertanejos pobres, que viam nele uma liderança espiritual capaz de lhes oferecer proteção e esperança.</p>
+                    
+                    <p>Conselheiro fundou o arraial de Canudos às margens do rio Vaza-Barris, que rapidamente se tornou uma comunidade autossuficiente com cerca de 25 mil habitantes. A organização comunitária de Canudos, baseada no compartilhamento de bens e na ausência de propriedade privada, representava uma ameaça à ordem estabelecida, especialmente aos grandes proprietários de terra e ao governo republicano.</p>
+                    
+                    <h2>O Conflito Armado</h2>
+                    <p>O governo baiano, pressionado pela elite agrária local e alarmado com o crescimento da comunidade, enviou primeiramente uma pequena força policial para dispersar os conselheiristas. A reação inesperadamente forte dos habitantes de Canudos resultou na derrota das forças policiais, o que levou ao envio de tropas militares regulares.</p>
+                    
+                    <p>Foram necessárias quatro expedições militares para finalmente derrotar Canudos. As três primeiras expedições foram derrotadas pelos seguidores de Antônio Conselheiro, que conheciam bem o terreno árido do sertão e utilizavam táticas de guerrilha. A quarta e última expedição, comandada pelo General Artur Oscar, contou com cerca de 8.000 soldados equipados com artilharia pesada e metralhadoras.</p>
+                    
+                    <h2>O Legado de Canudos</h2>
+                    <p>O cerco final a Canudos durou meses e terminou com a destruição total do arraial em outubro de 1897. A maioria dos defensores foi morta durante os combates ou executada após a rendição. O episódio foi registrado pelo jornalista Euclides da Cunha em sua obra "Os Sertões", publicada em 1902, que se tornou um clássico da literatura brasileira.</p>
+                    
+                    <p>A Guerra de Canudos expôs as profundas desigualdades sociais do Brasil republicano e a violência do Estado contra movimentos populares. Até hoje, Canudos permanece como um símbolo da resistência dos oprimidos e da complexidade das relações entre o poder central e as populações marginalizadas no Brasil.</p>
+                </div>
+                
+                <div class="sidebar">
+                    <h3>Dados do Conflito</h3>
+                    <ul>
+                        <li><strong>Local:</strong> Arraial de Canudos, Bahia</li>
+                        <li><strong>Período:</strong> Novembro 1896 - Outubro 1897</li>
+                        <li><strong>Líder dos Conselheiristas:</strong> Antônio Conselheiro</li>
+                        <li><strong>Forças Republicanas:</strong> Até 8.000 soldados</li>
+                        <li><strong>Baixas:</strong> Cerca de 25.000 (estimativa)</li>
+                    </ul>
+                    
+                    <h3>Expedições Militares</h3>
+                    <ul>
+                        <li>1ª Expedição: Novembro 1896</li>
+                        <li>2ª Expedição: Janeiro 1897</li>
+                        <li>3ª Expedição: Março 1897</li>
+                        <li>4ª Expedição: Junho-Outubro 1897</li>
+                    </ul>
+                    
+                    <h3>Fontes Recomendadas</h3>
+                    <ul>
+                        <li>"Os Sertões" - Euclides da Cunha</li>
+                        <li>"Guerra de Canudos" - José Calasans</li>
+                        <li>"Canudos: A Luta Pela Terra" - Rui Facó</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <div class="logo-icon">⚔️</div>
+                    <div class="footer-logo-text">HistóriaBR</div>
+                </div>
+                
+                <div class="footer-name">Felipe</div>
+                
+                <div class="social-links">
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="social-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="social-icon">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="social-icon">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="social-icon">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 HistóriaBR - Todos os direitos reservados. Este site é um projeto educacional sobre história brasileira.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
